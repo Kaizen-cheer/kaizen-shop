@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coopercliton - Swords of Justice Top-up & Kaizen Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        magic: {
+                            900: '#0f0518',
+                            800: '#230b3a',
+                            700: '#3e1368',
+                            600: '#5c1b9b',
+                            500: '#8a2be2',
+                            400: '#a656f4',
+                            300: '#c68efa',
+                            200: '#e3cbfd',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(166, 86, 244, 0.6), inset 0 0 10px rgba(166, 86, 244, 0.4)',
+                        'neon-strong': '0 0 25px rgba(166, 86, 244, 0.8), inset 0 0 15px rgba(166, 86, 244, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #08020d;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(62, 19, 104, 0.4), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(92, 27, 155, 0.3), transparent 25%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(35, 11, 58, 0.7) 0%, rgba(15, 5, 24, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(166, 86, 244, 0.3);
+        }
+
+        .price-box {
+            background: linear-gradient(90deg, rgba(62, 19, 104, 0.8) 0%, rgba(35, 11, 58, 0.6) 100%);
+            border: 1px solid rgba(166, 86, 244, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .price-box:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 0 20px rgba(166, 86, 244, 0.8), inset 0 0 15px rgba(166, 86, 244, 0.4);
+            border-color: rgba(227, 203, 253, 0.8);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(198, 142, 250, 0.8), 0 0 20px rgba(166, 86, 244, 0.6);
+        }
+
+        .title-glow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 15px rgba(138, 43, 226, 0.8), 0 0 30px rgba(138, 43, 226, 0.6);
+        }
+
+        @keyframes title-glow-pulse {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 15px rgba(138, 43, 226, 0.8), 0 0 30px rgba(138, 43, 226, 0.6); }
+            50% { text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 20px rgba(166, 86, 244, 1), 0 0 40px rgba(198, 142, 250, 0.9); }
+        }
+
+        .title-animated {
+            animation: title-glow-pulse 3.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Subtle floating animation for background elements */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .star-pulse {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 md:p-8 gap-8">
+
+    <div class="fixed top-10 left-10 opacity-30 star-pulse" style="animation-delay: 0s;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="#c68efa" />
+        </svg>
+    </div>
+    <div class="fixed bottom-20 right-20 opacity-40 star-pulse" style="animation-delay: 1s;">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="#a656f4" />
+        </svg>
+    </div>
+    <div class="fixed top-1/3 right-10 opacity-20 star-pulse" style="animation-delay: 2s;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="#e3cbfd" />
+        </svg>
+    </div>
+
+    <main class="relative w-full max-w-6xl glass-panel rounded-[2rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+        
+        <section class="w-full lg:w-[55%] p-6 md:p-10 lg:p-12 z-10 flex flex-col relative">
+            
+            <div class="mb-10 relative w-fit max-w-full">
+                <svg class="absolute -top-3 -left-2 md:-left-4 w-6 h-6 text-magic-200 star-pulse z-20" style="animation-delay: 0.5s;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="currentColor" />
+                </svg>
+                <svg class="absolute bottom-8 -right-3 md:-right-5 w-5 h-5 text-magic-300 star-pulse z-20" style="animation-delay: 1.5s;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L13.5 9.5L21 11L13.5 12.5L12 20L10.5 12.5L3 11L10.5 9.5L12 2Z" fill="currentColor" />
+                </svg>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-magic-200 to-magic-500 title-animated tracking-wider mb-2 relative z-10 whitespace-nowrap">
+                    Coopercliton
+                </h1>
+                <h2 class="text-base md:text-lg lg:text-xl font-medium text-magic-200 tracking-wide uppercase flex items-center gap-2 relative z-10">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-magic-400 shrink-0">
+                        <path d="M14.5 17.5L3 6V3H6L17.5 14.5M13 19L19 13L21 15L15 21L13 19Z"/>
+                        <path d="M19 13L17.5 14.5M13 19L14.5 17.5"/>
+                    </svg>
+                    รับเติมเกม Swords of Justice
+                </h2>
+            </div>
+
+            <div class="flex flex-col gap-4 relative z-10 w-full md:w-[90%]">
+                
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">60 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">35 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">330 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">150 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">1100 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">450 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">2268 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">885 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">3038 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">1455 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L17 8L12 22L7 8L12 2Z" fill="#c68efa" stroke="#e3cbfd" stroke-width="1.5" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">7776 หยก</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">2780 THB</span>
+                </div>
+
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-magic-400/50 to-transparent my-2"></div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3cbfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">Monthly pass</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">170 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3cbfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">Basic battle pass</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">260 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3cbfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">Battle pass upgrade</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">410 THB</span>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3cbfd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 3v4M19 3v4M5 21v-4M19 21v-4M9 3h6M9 21h6M12 7v10M8 12h8"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">Advanced battle pass</span>
+                    </div>
+                    <span class="text-2xl font-bold text-white text-glow">620 THB</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full lg:w-[45%] bg-gradient-to-br from-magic-800/80 to-magic-900/95 p-6 md:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-magic-400/20 flex flex-col justify-between relative overflow-hidden">
+            
+            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none floating z-0">
+                <svg width="400" height="400" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 10L115 80L185 95L115 110L100 180L85 110L15 95L85 80L100 10Z" fill="#a656f4"/>
+                    <path d="M100 30L108 85L165 95L108 105L100 160L92 105L35 95L92 85L100 30Z" fill="#e3cbfd"/>
+                    <circle cx="100" cy="95" r="15" fill="#ffffff" filter="blur(4px)"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 flex flex-col h-full gap-8">
+                
+                <div class="bg-magic-900/60 p-5 rounded-2xl border border-magic-500/30 backdrop-blur-sm">
+                    <h3 class="text-magic-300 font-semibold text-lg mb-2 flex items-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        หมายเหตุ
+                    </h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        เติมผ่านระบบไอดี แจ้งผิดไม่รับผิดชอบทุกกรณีค่ะ <br>
+                        <span class="text-magic-200">หากดูไอดีไม่เป็นแจ้งก่อนได้</span>
+                    </p>
+                </div>
+
+                <div class="flex-1">
+                    <h3 class="text-xl font-semibold text-white mb-6 border-b border-magic-500/30 pb-2 flex items-center gap-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c68efa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        ขั้นตอนการสั่ง
+                    </h3>
+                    <ul class="space-y-4 text-sm text-gray-200">
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">1</div>
+                            <p>เลือกแพ็คที่สนใจ สามารถบวกกันได้</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">2</div>
+                            <p>เค้าจะทำการรวมยอดแล้วแจ้งราคา</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">3</div>
+                            <p>โอนเงินตามจำนวนที่เค้าแจ้งไปและอย่าลืมโน๊ตสลีปน้า</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">4</div>
+                            <p>แนปสลีปและแจ้งไอดีได้เลย</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">5</div>
+                            <p class="leading-relaxed">รอเติม 5-10 นาที ห้ามเร่ง ห้ามรัวเเชท <br>
+                               <span class="text-magic-300">วันพฤหัสเติมช้า 1-5ชม. รอไม่ไหวแนะนำเติมวันอื่นค่ะ</span>
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">6</div>
+                            <p>หลังจากเติมแล้วและเข้าแล้ว แคปมาเพื่อเป็นหลักฐาน และรับบัตรสะสมแต้มเพื่อแลกรับนฟ.1วันได้เลยค่ะ</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-magic-500/20 text-center">
+                    <p class="text-gray-400 text-sm mb-2">ช่องทางติดต่อ</p>
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-magic-600/30 border border-magic-400/50 hover:bg-magic-500/40 hover:border-magic-300 transition-all text-white font-medium text-glow">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                        coopercliton
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <main class="relative w-full max-w-6xl glass-panel rounded-[2rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+        
+        <section class="w-full lg:w-[55%] p-6 md:p-10 lg:p-12 z-10 flex flex-col relative">
+            
+            <div class="mb-10 relative w-fit max-w-full">
+                <div class="flex gap-2 mb-4">
+                    <span class="w-3 h-3 rounded-full bg-magic-400 star-pulse animate-pulse"></span>
+                    <span class="w-3 h-3 rounded-full bg-magic-300 star-pulse animate-pulse" style="animation-delay: 0.5s;"></span>
+                    <span class="w-3 h-3 rounded-full bg-magic-200 star-pulse animate-pulse" style="animation-delay: 1s;"></span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-magic-200 to-magic-500 title-animated tracking-wider mb-2 relative z-10">
+                    Kaizen Shop
+                </h1>
+                <h2 class="text-base md:text-lg lg:text-xl font-medium text-magic-200 tracking-wide uppercase flex items-center gap-2 relative z-10">
+                    ยินดีต้อนรับลูกค้าทุกท่านนะคะ ⭐️
+                </h2>
+            </div>
+
+            <div class="flex flex-col gap-4 relative z-10 w-full md:w-[90%]">
+                <h3 class="text-lg font-semibold text-magic-300 mb-2">🎨 งานที่รับทำ</h3>
+                
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c68efa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">รับทำเซิร์ฟเวอร์/ระบบดิสคอร์ด</span>
+                    </div>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c68efa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">ขายดิสสำเร็จพร้อมส่ง</span>
+                    </div>
+                </div>
+
+                <div class="price-box rounded-xl p-4 flex justify-between items-center shadow-neon cursor-default group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-magic-700/50 flex items-center justify-center border border-magic-400/50 group-hover:border-magic-200 transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c68efa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                        </div>
+                        <span class="text-lg md:text-xl font-medium tracking-wide text-magic-100 group-hover:text-white transition-colors">รับแคปรูป/อัดคลิป Valorant</span>
+                    </div>
+                </div>
+
+                <div class="w-full bg-magic-800/40 border border-magic-500/30 p-3 rounded-xl mt-4 flex items-center justify-between text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-gray-300">สถานะคิวงาน: ว่าง (พร้อมรับบรีฟ)</span>
+                    </div>
+                    <span class="text-magic-300 text-xs font-medium">รองาน 1-2 วัน</span>
+                </div>
+
+                <button class="w-full border-2 border-dashed border-magic-400/50 hover:border-magic-300/80 bg-magic-800/20 hover:bg-magic-700/30 text-magic-200 hover:text-white transition-all py-3 rounded-xl flex items-center justify-center gap-2 font-medium mt-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    คลิกเพื่อตรวจสอบคิวงานปัจจุบัน
+                </button>
+
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold text-magic-300 mb-4 flex items-center gap-2">
+                        ⭐️ ตัวอย่างงาน คลิ๊ก
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <a href="https://drive.google.com/drive/folders/1AjWMfnfjPhbN1KXIAZrWWBE8DzLFjyi8?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 1</a>
+                        <a href="https://drive.google.com/drive/folders/1Auo4hNfo6QluY1NEmCrKtNlMVlMvDul8?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 2</a>
+                        <a href="https://drive.google.com/drive/folders/1AoDTqSfuzb0LwWrOoGn3Ncx1jZzTr4Zh?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 3</a>
+                        <a href="https://drive.google.com/drive/folders/1BBjwnJrtlTPCtg3Z9hj2ZVp28HRCHu-o?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 4</a>
+                        <a href="https://drive.google.com/drive/folders/1BHLqEhizB9CPaWioMKgSnad0wcMkEKhf?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 5</a>
+                        <a href="https://drive.google.com/drive/folders/1B62mxRk-EqcBFT0_iK-N5CnOOTfuAkpb?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 6</a>
+                        <a href="https://drive.google.com/drive/folders/1AxLC70rOEztJ9IXFDkGbK_qhzE8XRSUx?usp=drive_link" target="_blank" class="p-3 bg-magic-800/40 hover:bg-magic-700/60 border border-magic-500/30 rounded-xl text-center text-xs text-magic-200 transition-all truncate hover:text-white">ตัวอย่างงาน 7</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="w-full lg:w-[45%] bg-gradient-to-br from-magic-800/80 to-magic-900/95 p-6 md:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-magic-400/20 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10 flex flex-col h-full gap-8">
+                
+                <div class="bg-magic-900/60 p-5 rounded-2xl border border-magic-500/30 backdrop-blur-sm">
+                    <h3 class="text-magic-300 font-semibold text-lg mb-2 flex items-center gap-2">
+                        📋 เงื่อนไข & กฎของร้าน
+                    </h3>
+                    <ul class="text-sm text-gray-300 leading-relaxed space-y-1 mb-3">
+                        <li>• ตามปกติรองาน 1-2 วัน แล้วแต่คิวของวันนั้น</li>
+                        <li>• งานเร่ง +150 ของราคา ได้งานวันที่สั่ง</li>
+                    </ul>
+                    <div class="border-t border-magic-500/30 pt-2">
+                        <span class="text-red-400 font-medium text-xs block mb-1">📍 กฎของร้าน 📍</span>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            • ถ้าโอนเงินแล้วทางร้านไม่คืนเงินทุกกรณีนะคะ<br>
+                            • หากยกเลิกงานหลังส่งบรีฟมาแล้ว หากงานเริ่มไปแล้วจะคืนแค่ 50% ค่ะ<br>
+                            • หากยกเลิกหลังจากเช็คงาน = ไม่คืน
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <h3 class="text-xl font-semibold text-white mb-6 border-b border-magic-500/30 pb-2 flex items-center gap-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c68efa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                        ขั้นตอนการสั่งซื้อ
+                    </h3>
+                    <ul class="space-y-4 text-sm text-gray-200">
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">1</div>
+                            <p>กรอกรายละเอียดให้เรียบร้อย</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">2</div>
+                            <p>รอแอดมินรวมราคา</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">3</div>
+                            <p>ส่งงานให้เช็ค แจ้งยอด ชำระเงิน</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="min-w-[24px] h-[24px] rounded-full bg-magic-600/50 border border-magic-400 flex items-center justify-center text-xs font-bold text-white mt-0.5">4</div>
+                            <p>รอรับงานได้เลยค่ะ</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-magic-500/20 flex flex-col sm:flex-row gap-3 items-center justify-center">
+                    <a href="https://www.facebook.com/kaizen.shop.cheer?" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-magic-600/30 border border-magic-400/50 hover:bg-magic-500/40 hover:border-magic-300 transition-all text-white font-medium text-glow text-sm">
+                        Facebook: Kaizen Shop
+                    </a>
+                    <a href="https://discord.gg/e7G8qQEDmX" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-magic-600/30 border border-magic-400/50 hover:bg-magic-500/40 hover:border-magic-300 transition-all text-white font-medium text-glow text-sm">
+                        Discord
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
